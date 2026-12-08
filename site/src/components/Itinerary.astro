@@ -1,7 +1,7 @@
 ---
-import { experiences, education } from '../data/content';
+import { experiences, education, profile } from '../data/content';
 
-// Le parcours se lit comme un itinéraire : du départ (2022) à aujourd'hui.
+// Le parcours se lit comme un itinéraire : du départ à aujourd'hui.
 const stops = [...experiences].reverse();
 ---
 
@@ -10,7 +10,7 @@ const stops = [...experiences].reverse();
     <header class="sec-head">
       <p class="label" data-reveal>Planche III — Itinéraire</p>
       <h2 class="sec-title" id="itin-title" data-reveal>Le <em>parcours</em>, étape par étape.</h2>
-      <p class="sec-intro" data-reveal>Stages, missions et hackathons, du premier départ à aujourd’hui.</p>
+      <p class="sec-intro" data-reveal>{profile.about}</p>
     </header>
 
     <div class="layout">
@@ -36,8 +36,7 @@ const stops = [...experiences].reverse();
                   <span class="loc">{e.location}</span>
                 </p>
                 <p class="pills">
-                  <span class="pill">{e.duration}</span>
-                  {e.badge && <span class="pill gold">{e.badge}</span>}
+                  {e.badge && <span class={e.badge.includes('🏆') || e.badge === 'En poste' ? 'pill gold' : 'pill'}>{e.badge}</span>}
                 </p>
               </header>
               <div class="proj">
@@ -60,9 +59,9 @@ const stops = [...experiences].reverse();
 
         <li class="stop end" data-reveal>
           <span class="marker"></span>
-          <a class="next" href="#yoonu-wer">
-            <p class="label">Oct. 2026 · Arrivée provisoire</p>
-            <p class="next-t">🏆 3ᵉ place au hackathon des 20 ans de l’ANSD avec <em>Yoonu Wër</em></p>
+          <a class="next" href="#contact">
+            <p class="label">Aujourd’hui · Dakar</p>
+            <p class="next-t">La route continue : <em>écrivons la prochaine étape</em>.</p>
           </a>
         </li>
         </ol>

@@ -11,7 +11,7 @@ interface Props {
 
 const {
   title = `${profile.name} — ${profile.title}`,
-  description = `${profile.name}, ingénieur logiciel backend à Dakar. 3ᵉ place au hackathon des 20 ans de l’ANSD avec Yoonu Wër, plateforme de cartographie des IMF, Spring Boot, Laravel, PostgreSQL, Docker.`,
+  description = `${profile.name}, ingénieur logiciel backend à Dakar. 3ᵉ place au hackathon des 20 ans de l’ANSD avec Yoonu Wër, plateforme de géolocalisation des IMF à la DRS-SFD. Spring Boot, FastAPI, PostGIS, Docker.`,
   noindex = false,
 } = Astro.props;
 
@@ -26,7 +26,7 @@ const jsonLd = {
   email: `mailto:${profile.email}`,
   telephone: profile.phone.replace(/\s/g, ''),
   address: { '@type': 'PostalAddress', addressLocality: 'Dakar', addressCountry: 'SN' },
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Institut Supérieur Informatique (ISI)' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Institut Supérieur d’Informatique' },
   sameAs: [profile.linkedin, profile.github, profile.gitlab],
   url: canonical.href,
   image: ogImage.href,

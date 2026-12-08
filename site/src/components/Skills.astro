@@ -4,6 +4,7 @@ import { skills, languages } from '../data/content';
 // Des couches de surface jusqu'au socle (backend) : coupe géologique
 const strata = [...skills].reverse();
 const tones = [
+  { bg: '#f0e9d8', fg: 'var(--ink)' },
   { bg: '#ebe2cc', fg: 'var(--ink)' },
   { bg: '#dfd0b0', fg: 'var(--ink)' },
   { bg: '#cfb98e', fg: 'var(--ink)' },
@@ -53,7 +54,7 @@ const tones = [
       <h3 class="label">Langues</h3>
       <ul>
         {languages.map((l) => (
-          <li><span class="lname">{l.name}</span><span class="lvl label">{l.level}</span></li>
+          <li><span class="lname">{l.name}</span></li>
         ))}
       </ul>
     </div>

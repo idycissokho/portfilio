@@ -1,5 +1,5 @@
 // Tout le contenu du portfolio, en un seul endroit.
-// Expériences, formation, compétences et projets : repris tels quels de l'ancienne version.
+// Source de vérité : le CV officiel (public/cv-idy-cissokho.pdf). Projets phares complétés par les README des dépôts.
 
 export const profile = {
   name: 'Idy Cissokho',
@@ -7,13 +7,16 @@ export const profile = {
   lastName: 'Cissokho',
   title: 'Ingénieur Logiciel | Backend',
   tagline:
-    'Je conçois des backends robustes et des plateformes cartographiques qui aident à décider, de l’API jusqu’à la donnée géolocalisée.',
-  location: 'Dakar, Sénégal',
+    'Je conçois des backends fiables et sécurisés, et des plateformes cartographiques utiles sur le terrain, de l’API jusqu’à la donnée géolocalisée.',
+  // Profil du CV
+  about:
+    'Ingénieur logiciel orienté backend, actuellement à la DRS-SFD (Ministère des Finances), où je développe des outils numériques de supervision de la microfinance. En Master 2 Génie Logiciel, j’ai une expérience en Spring Boot, en API REST, en temps réel et en données géospatiales.',
+  location: 'Dakar, Médina',
   coords: '14.69° N · 17.44° O',
   email: 'idycissokh554@gmail.com',
   phone: '+221 78 330 88 11',
   phoneHref: 'tel:+221783308811',
-  linkedin: 'https://www.linkedin.com/in/idy-cissokho',
+  linkedin: 'https://www.linkedin.com/in/idy-cissokho-117aaa2a9/',
   github: 'https://github.com/idycissokho',
   gitlab: 'https://gitlab.com/idycissokh554',
   cv: '/cv-idy-cissokho.pdf',
@@ -22,23 +25,22 @@ export const profile = {
 export const featured = [
   {
     id: 'yoonu-wer',
-    kicker: 'Hackathon des 20 ans de l’ANSD · Dakar, 2026',
+    kicker: 'Hackathon des 20 ans de l’ANSD · Dakar, nov. 2026',
     title: 'Yoonu Wër',
     subtitle: '« Le chemin de la santé » en wolof',
     award: { label: '3ᵉ place', detail: 'sur plus de 300 projets soumis' },
     summary:
-      'Atlas national du temps d’accès aux soins obstétricaux d’urgence au Sénégal. Le projet croise pour la première fois le recensement RGPH-5 (2023) et l’enquête ECPSS (2019) de l’ANSD avec les temps de trajet sur le réseau routier réel.',
+      'Atlas national d’accès aux soins vitaux au Sénégal. Le projet croise le recensement RGPH-5 (2023) et l’enquête ECPSS (2019) de l’ANSD avec les temps de trajet sur le réseau routier réel.',
     result: {
       figure: '15 905 – 72 425',
       text: 'femmes ayant accouché ces cinq dernières années vivent à plus de 2 h d’une structure capable de pratiquer une césarienne. En hivernage, elles sont entre 55 495 et 125 583.',
     },
     points: [
-      'Temps de trajet calculés sur le réseau routier réel (OSRM), saison sèche et hivernage',
-      'Indicateur national, régional et communal, recalculable à chaque campagne',
-      'Simulateur : où ouvrir une structure pour couvrir le plus de femmes',
-      'API documentée, fiches communales PDF, jeu de données ouvert',
+      'Temps d’accès réel : calcul, pour chaque localité du Sénégal, du temps d’accès aux structures de santé via le réseau routier',
+      'Moteur d’optimisation : aide à la décision, par ex. où implanter une nouvelle structure pour couvrir le plus de population',
+      'Indicateur composite d’accessibilité sanitaire : distance, temps de trajet et offre de soins pour classer les localités',
     ],
-    stack: ['Python', 'GeoPandas', 'OSRM', 'FastAPI', 'PostgreSQL / PostGIS', 'Redis', 'React', 'MapLibre GL', 'Docker'],
+    stack: ['Python', 'OSRM', 'OpenStreetMap', 'PostGIS', 'FastAPI', 'React', 'Docker'],
     team: 'Équipe : Idy Cissokho, El Hadji Mamadou Sarr, Ndeye Bineta Mbaye',
     links: [{ label: 'Code source', href: 'https://gitlab.com/idycissokh554/yoonu-wer', kind: 'gitlab' }],
     // Régions mises en avant sur la carte du projet (zones les plus éloignées des soins)
@@ -46,21 +48,20 @@ export const featured = [
   },
   {
     id: 'imf',
-    kicker: 'DRS-SFD · Ministère des Finances et du Budget',
-    title: 'Cartographie des IMF',
-    subtitle: 'Gouvernance des institutions de microfinance',
+    kicker: 'Ingénieur Logiciel · DRS-SFD, Ministère des Finances et du Budget',
+    title: 'Géolocalisation des IMF',
+    subtitle: 'Une carte des SFD du Sénégal, en appui à leur supervision',
     award: null,
     summary:
-      'Application web institutionnelle de cartographie et de supervision des Institutions de Microfinance (IMF) et de leurs points de service sur tout le territoire sénégalais, pour la Direction de la Réglementation et de la Supervision des Systèmes Financiers Décentralisés.',
+      'Conception et développement d’une carte des Systèmes Financiers Décentralisés (SFD) du Sénégal pour la Direction de la Réglementation et de la Supervision des SFD : référentiel des institutions de microfinance et de leurs points de service, en appui à leur supervision.',
     result: {
       figure: '14 régions',
       text: 'cartographiées au niveau macro et micro, avec import direct de la liste officielle des IMF (Excel), trois niveaux d’accès et journal d’audit de chaque action.',
     },
     points: [
-      'Cartes par région et carte détaillée des points de service',
-      'Import de la liste officielle en un seul fichier, avec rapport des valeurs incohérentes',
-      'Calcul d’itinéraire du superviseur vers une IMF (Valhalla interne)',
-      'Assistant de recherche local, sans IA externe ; audit complet des actions',
+      'Backend & données géospatiales : API REST, référentiel des institutions et de leurs points de service',
+      'Cartographie & aide à la décision : visualisation interactive par région ou département, filtres par type d’institution',
+      'Import de la liste officielle des IMF (Excel), trois niveaux d’accès et journal d’audit',
     ],
     stack: ['Django 5.2', 'Django REST Framework', 'PostgreSQL 16 / PostGIS', 'React 18', 'TypeScript', 'Docker', 'Nginx', 'GitHub Actions'],
     team: null,
@@ -129,100 +130,88 @@ export const otherProjects = [
   },
 ];
 
-// Du plus récent au plus ancien, comme dans l'ancienne version
+// Du plus récent au plus ancien, comme dans le CV
 export const experiences = [
   {
-    role: 'Développeur Mobile (Stage)',
-    company: 'EndToEnd Developer',
-    location: 'Dakar, Sénégal',
-    period: 'Fév. 2025 – Fév. 2026',
-    duration: '1 an',
-    badge: null,
-    project: 'Application de Recrutement Intelligent',
-    desc: 'Développement d’une application mobile de recrutement intelligent permettant la mise en relation entre recruteurs et candidats avec matching automatique.',
+    role: 'Ingénieur Logiciel',
+    company: 'DRS-SFD, Ministère des Finances et du Budget',
+    location: 'Dakar',
+    period: 'Oct. 2026 – Aujourd’hui',
+    badge: 'En poste',
+    project: 'Plateforme de géolocalisation des IMF',
+    desc: 'Direction de la Réglementation et de la Supervision des SFD : conception et développement d’une carte des SFD du Sénégal, en appui à leur supervision.',
     missions: [
-      'Développement de l’application mobile avec Flutter',
-      'Intégration des algorithmes de matching candidats/offres',
-      'Implémentation des APIs REST backend',
-      'Gestion des profils recruteurs et candidats',
-      'Notifications push et système de messagerie',
+      'Plateforme de géolocalisation des IMF : conception et développement d’une carte des SFD du Sénégal, en appui à leur supervision',
+      'Backend & données géospatiales : API REST, référentiel des institutions et de leurs points de service',
+      'Cartographie & aide à la décision : visualisation interactive par région ou département, filtres par type d’institution',
     ],
-    techs: ['Flutter', 'Dart', 'Laravel', 'MySQL', 'REST API', 'Firebase', 'Git'],
+    techs: ['API REST', 'Django', 'PostgreSQL / PostGIS', 'React', 'Docker'],
   },
   {
-    role: 'Participant Hackathon — SunuSanté',
-    company: 'Docsen / AMREF',
-    location: 'Dakar, Sénégal',
-    period: '2024 – 2025',
-    duration: 'Hackathon',
-    badge: '🏆 Lauréat',
-    project: 'SunuSanté — Plateforme de Santé Communautaire',
-    desc: 'Solution numérique d’une plateforme de gestion des campagnes de vaccination et de suivi des femmes enceintes, développée lors du hackathon organisé par Docsen sous AMREF.',
+    role: 'Yoonu Wër — Hackathon des 20 ans de l’ANSD',
+    company: 'ANSD',
+    location: 'Dakar',
+    period: 'Nov. 2026',
+    badge: '🏆 3ᵉ place',
+    project: 'Atlas national d’accès aux soins vitaux au Sénégal',
+    desc: 'Calcul, pour chaque localité du Sénégal, du temps d’accès aux structures de santé via le réseau routier, avec un moteur d’optimisation pour décider où implanter une nouvelle structure.',
     missions: [
-      'Conception et développement de la plateforme SunuSanté',
-      'Gestion des campagnes de vaccination communautaires',
-      'Suivi médical des femmes enceintes (rendez-vous, alertes)',
-      'Interface mobile accessible pour les agents de santé',
+      'Temps d’accès réel : calcul, pour chaque localité du Sénégal, du temps d’accès aux structures de santé via le réseau routier',
+      'Moteur d’optimisation : aide à la décision, par ex. où implanter une nouvelle structure pour couvrir le plus de population',
+      'Indicateur composite d’accessibilité sanitaire : distance, temps de trajet et offre de soins pour classer les localités',
     ],
-    techs: ['Laravel', 'Flutter', 'MySQL', 'REST API', 'Tailwind CSS'],
+    techs: ['Python', 'OSRM', 'OpenStreetMap', 'PostGIS', 'FastAPI', 'React', 'Docker'],
   },
   {
     role: 'Développeur Backend Spring Boot',
-    company: 'Dakar Dev',
-    location: 'Dakar, Sénégal',
-    period: '2023 – 2024',
-    duration: '1 an',
+    company: 'BOKK DEM, startup basée à Rufisque',
+    location: 'Rufisque',
+    period: '2025 – Avr. 2026',
     badge: null,
-    project: 'Application de Signature Électronique',
-    desc: 'Développement d’une application complète de gestion et validation de documents électroniques avec gestion des rôles, chaîne de validation et traçabilité des signatures.',
+    project: 'Livraison en temps réel, paiement et portefeuille virtuel',
+    desc: 'Architecture N-Tiers et API REST, suivi GPS en direct, encaissement via Wave et Orange Money, sécurité et performance.',
     missions: [
-      'Implémentation des micro-services backend avec Spring Boot',
-      'Conception de l’architecture de signature et des flux de validation',
-      'Implémentation des tests unitaires et d’intégration',
-      'Gestion des rôles et sécurité avec JWT',
+      'Architecture N-Tiers & API REST : Spring Boot (MVC), Spring Data JPA / Hibernate, Swagger',
+      'Temps réel & géolocalisation : suivi GPS en direct (WebSockets/STOMP), PostgreSQL, Google Maps API',
+      'Paiement & push : encaissement et portefeuille virtuel (Wallet) via les API Wave et Orange Money',
+      'Sécurité & performance : Spring Security et JWT, cache et sessions Redis, conteneurisation Docker',
     ],
-    techs: ['Spring Boot', 'Java', 'React.js', 'PostgreSQL', 'JWT', 'Docker', 'Git'],
+    techs: ['Spring Boot', 'Spring Data JPA', 'Hibernate', 'WebSockets / STOMP', 'PostgreSQL', 'Redis', 'Spring Security', 'JWT', 'Docker'],
   },
   {
-    role: 'Développeur Full Stack (Stage)',
-    company: 'Dem Bok',
-    location: 'Dakar, Sénégal',
-    period: '2022 – 2023',
-    duration: '4 mois',
-    badge: 'En ligne',
-    project: 'Plateforme de Livraison Moto',
-    desc: 'Développement d’une plateforme web/mobile de gestion et suivi des livraisons à moto en temps réel.',
+    role: 'SunuSanté — Hackathon AMREF / Docsen',
+    company: 'AMREF / Docsen, à l’UCAD',
+    location: 'Dakar',
+    period: '2024 – 2025',
+    badge: 'Hackathon',
+    project: 'Vaccination communautaire et suivi prénatal (CPN)',
+    desc: 'Backend Spring Boot de gestion des campagnes de vaccination communautaire et du suivi prénatal.',
     missions: [
-      'Implémentation des interfaces web et mobile',
-      'Intégration de la géolocalisation en temps réel',
-      'Développement des APIs REST backend',
-      'Gestion des livreurs et suivi des commandes',
+      'Backend Spring Boot (hackathon à l’UCAD) de gestion des campagnes de vaccination communautaire et du suivi prénatal (CPN)',
+      'Rappels automatisés (Spring Scheduler, Firebase Cloud Messaging), API REST sécurisée (Spring Security, JWT), gestion des rôles',
     ],
-    techs: ['Laravel', 'Flutter', 'MySQL', 'REST API', 'Google Maps API', 'Git'],
+    techs: ['Spring Boot', 'Spring Scheduler', 'Firebase Cloud Messaging', 'Spring Security', 'JWT'],
   },
 ];
 
 export const education = [
-  { period: '2025 – 2027', degree: 'Master 1 (en cours)', school: 'Institut Supérieur Informatique (ISI)' },
-  { period: '2022 – 2025', degree: 'Licence', school: 'Institut Supérieur Informatique (ISI)' },
-  { period: '2021 – 2022', degree: 'BAC Scientifique', school: 'Lycée Cheikh Hamidou Kane' },
-  { period: '2018 – 2019', degree: 'BFEM', school: 'Ama Coumba Seck' },
+  { period: '2025 – 2027', degree: 'Master Génie Logiciel', school: 'Institut Supérieur d’Informatique' },
+  { period: '2022 – 2025', degree: 'Licence Génie Logiciel', school: 'Institut Supérieur d’Informatique' },
+  { period: '2021 – 2022', degree: 'Baccalauréat', school: 'Lycée Cheikh Hamidou Kane de Mbao' },
 ];
 
-// Présentées comme des couches géologiques : le backend est le socle.
+// Présentées comme des couches géologiques : le backend est le socle (compétences du CV).
 export const skills = [
-  { layer: 'Développement Backend', code: 'S1', techs: ['Spring Boot', 'Laravel', 'Node.js', 'Python'], note: 'Le socle' },
-  { layer: 'Bases de données', code: 'S2', techs: ['MySQL', 'PostgreSQL', 'Oracle'], note: 'Les données' },
-  { layer: 'DevOps & Outils', code: 'S3', techs: ['Git', 'GitLab CI/CD', 'Docker', 'Linux'], note: 'L’infrastructure' },
-  { layer: 'Développement Frontend', code: 'S4', techs: ['Angular', 'React.js', 'Vue.js', 'Next.js'], note: 'Les interfaces' },
-  { layer: 'Mobile', code: 'S5', techs: ['Flutter', 'React Native'], note: 'Sur le terrain' },
-  { layer: 'Autres', code: 'S6', techs: ['WordPress', 'Drupal', 'Microsoft Office'], note: 'En surface' },
+  { layer: 'Backend', code: 'S1', techs: ['Java SE', 'Spring Boot', 'Jakarta EE', 'Python', 'FastAPI', 'PHP & Laravel'], note: 'Le socle' },
+  { layer: 'API & temps réel', code: 'S2', techs: ['API REST', 'WebSockets', 'JWT'], note: 'Les échanges' },
+  { layer: 'Bases de données', code: 'S3', techs: ['PostgreSQL', 'PostGIS', 'Redis'], note: 'Les données' },
+  { layer: 'SIG & Géospatial', code: 'S4', techs: ['OSRM', 'OpenStreetMap', 'MapLibre'], note: 'Le terrain' },
+  { layer: 'Données & qualité', code: 'S5', techs: ['ETL', 'Tests automatisés (pytest)'], note: 'La fiabilité' },
+  { layer: 'DevOps & Cloud', code: 'S6', techs: ['Docker', 'CI/CD', 'Cloud AWS'], note: 'L’infrastructure' },
+  { layer: 'Interfaces', code: 'S7', techs: ['Angular', 'React JS', 'Flutter'], note: 'En surface' },
 ];
 
-export const languages = [
-  { name: 'Français', level: 'Courant' },
-  { name: 'Anglais', level: 'Intermédiaire' },
-];
+export const languages = [{ name: 'Français' }, { name: 'Anglais' }, { name: 'Wolof' }, { name: 'Pulaar' }];
 
 // Galerie : event = légende. Les photos dont l'événement n'est pas certain ne sont pas incluses.
 export const gallery = [

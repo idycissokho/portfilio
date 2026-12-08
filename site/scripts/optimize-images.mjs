@@ -78,7 +78,7 @@ if (existsSync(og)) {
     <line x1="560" y1="420" x2="1120" y2="420" stroke="#B8892D" stroke-width="2"/>
     <circle cx="560" cy="420" r="7" fill="#B8892D"/>
     <text x="560" y="480" font-family="Georgia, serif" font-size="27" fill="#5A4632">3ᵉ place — Hackathon des 20 ans de l&apos;ANSD</text>
-    <text x="560" y="524" font-family="Georgia, serif" font-size="27" fill="#5A4632">Spring Boot · Laravel · PostgreSQL · Docker</text>
+    <text x="560" y="524" font-family="Georgia, serif" font-size="27" fill="#5A4632">Spring Boot · FastAPI · PostGIS · Docker</text>
   </svg>`;
   await sharp(Buffer.from(svg))
     .composite([{ input: photo, left: 61, top: 60 }])
