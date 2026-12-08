@@ -3,7 +3,7 @@ import { profile } from '../data/content';
 import { senegalRegions, placePoints, contours, project, MAP_W, MAP_H } from '../lib/geo';
 import Picture from './Picture.astro';
 
-const regions = senegalRegions(1.1);
+const regions = senegalRegions(1.6);
 const places = placePoints().filter((p) => p.name !== 'Bakel');
 const [dx, dy] = project(-17.44, 14.69).map((n) => +n.toFixed(1));
 
@@ -136,7 +136,7 @@ const topoWest = contours({ cx: dx - 40, cy: dy + 10, count: 7, step: 30, seed: 
   }
   .name em {
     font-style: italic;
-    color: var(--gold);
+    color: var(--gold-display);
     font-variation-settings: 'opsz' 144;
   }
   .role {
@@ -384,7 +384,7 @@ const topoWest = contours({ cx: dx - 40, cy: dy + 10, count: 7, step: 30, seed: 
     animation: fade 0.6s var(--ease) both 0.7s;
   }
   @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeUp { from { transform: translateY(18px); } to { transform: none; } }
   @keyframes dropIn { from { opacity: 0; transform: translateY(30px) rotate(-8deg); } to { opacity: 1; transform: rotate(-2.5deg); } }
   @keyframes fade { from { opacity: 0; } }
   @keyframes topo { from { opacity: 0; transform: scale(0.94); } }

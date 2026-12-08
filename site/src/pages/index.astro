@@ -24,5 +24,9 @@ import Contact from '../components/Contact.astro';
 </Base>
 
 <script>
-  import '../scripts/motion';
+  // Les animations au scroll se chargent après l'affichage, pour ne pas ralentir le premier rendu
+  const start = () => import('../scripts/motion');
+  const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1200 }) : setTimeout(start, 200));
+  if (document.readyState === 'complete') idle();
+  else addEventListener('load', idle, { once: true });
 </script>

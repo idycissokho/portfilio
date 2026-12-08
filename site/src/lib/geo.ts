@@ -47,7 +47,7 @@ function simplify(points: [number, number][], tol: number): [number, number][] {
 function ringToPath(ring: Ring, tol: number) {
   const pts = simplify(ring.map(([lon, lat]) => project(lon, lat)), tol);
   if (pts.length < 3) return '';
-  return 'M' + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L') + 'Z';
+  return 'M' + pts.map(([x, y]) => `${Math.round(x)} ${Math.round(y)}`).join('L') + 'Z';
 }
 
 export interface RegionShape { name: string; d: string }
@@ -102,14 +102,14 @@ export function contours(opts: { cx: number; cy: number; count: number; step: nu
   for (let i = 1; i <= opts.count; i++) {
     const base = i * opts.step;
     const pts: string[] = [];
-    const N = 72;
+    const N = 48;
     for (let k = 0; k <= N; k++) {
       const t = (k / N) * Math.PI * 2;
       let m = 1;
       for (const h of harmonics) m += h.a * Math.sin(h.f * t + h.p + i * 0.18);
       const x = opts.cx + Math.cos(t) * base * (opts.rx ?? 1.25) * m;
       const y = opts.cy + Math.sin(t) * base * (opts.ry ?? 0.85) * m;
-      pts.push(`${x.toFixed(1)} ${y.toFixed(1)}`);
+      pts.push(`${Math.round(x)} ${Math.round(y)}`);
     }
     out.push('M' + pts.join('L') + 'Z');
   }

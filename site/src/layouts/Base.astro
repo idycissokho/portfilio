@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { profile } from '../data/content';
+import frauncesUrl from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -44,6 +45,7 @@ const jsonLd = {
     <meta name="theme-color" content="#f5f0e4" />
     <meta name="author" content={profile.name} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
 
     <!-- Open Graph : aperçu LinkedIn, WhatsApp, Facebook -->
     <meta property="og:type" content="profile" />
