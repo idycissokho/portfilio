@@ -1,0 +1,233 @@
+---
+import { skills, languages } from '../data/content';
+
+// Des couches de surface jusqu'au socle (backend) : coupe géologique
+const strata = [...skills].reverse();
+const tones = [
+  { bg: '#ebe2cc', fg: 'var(--ink)' },
+  { bg: '#dfd0b0', fg: 'var(--ink)' },
+  { bg: '#cfb98e', fg: 'var(--ink)' },
+  { bg: '#b39465', fg: 'var(--ink)' },
+  { bg: '#5a4632', fg: '#f5f0e4' },
+  { bg: '#221a12', fg: '#f5f0e4' },
+];
+---
+
+<section class="skills section" id="competences" aria-labelledby="skills-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="label" data-reveal>Planche IV — Coupe géologique</p>
+      <h2 class="sec-title" id="skills-title" data-reveal>Un <em>socle</em> backend, des couches au-dessus.</h2>
+      <p class="sec-intro" data-reveal>Chaque strate regroupe un domaine. Plus on descend, plus on se rapproche de ce qui fait tenir l’ensemble.</p>
+    </header>
+
+    <div class="cut">
+      <div class="axis label" aria-hidden="true">
+        <span>Surface</span>
+        <i></i>
+        <span>Socle</span>
+      </div>
+
+      <ol class="strata">
+        {strata.map((s, i) => (
+          <li class="stratum" style={`--bg:${tones[i].bg};--fg:${tones[i].fg};--d:${i}`} data-stratum>
+            <div class="s-head">
+              <span class="code">{s.code}</span>
+              <div>
+                <h3 class="s-name">{s.layer}</h3>
+                <p class="s-note">{s.note}</p>
+              </div>
+            </div>
+            <ul class="s-techs">
+              {s.techs.map((t) => <li><span class="pin" aria-hidden="true"></span>{t}</li>)}
+            </ul>
+            <svg class="edge" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true">
+              <path d={`M0 ${12 + (i % 2 ? 4 : -4)} C 200 ${i % 2 ? 2 : 22}, 420 ${i % 2 ? 22 : 2}, 600 12 S 1000 ${i % 2 ? 2 : 22}, 1200 ${12 + (i % 2 ? -3 : 3)}`} />
+            </svg>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="langs" data-reveal>
+      <h3 class="label">Langues</h3>
+      <ul>
+        {languages.map((l) => (
+          <li><span class="lname">{l.name}</span><span class="lvl label">{l.level}</span></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills {
+    background: var(--paper);
+  }
+  .cut {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: clamp(0.75rem, 2vw, 1.75rem);
+  }
+  .axis {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.6rem;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+  .axis span:first-child {
+    order: 3;
+  }
+  .axis span:last-child {
+    order: 1;
+  }
+  .axis i {
+    order: 2;
+    flex: 1;
+    width: 1px;
+    background: linear-gradient(to top, var(--line-strong), var(--ink));
+  }
+  .strata {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+  }
+  .stratum {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(14rem, 0.9fr) minmax(0, 1.4fr);
+    align-items: center;
+    gap: 1.5rem;
+    padding: clamp(1.4rem, 2.6vw, 2.2rem) clamp(1.2rem, 3vw, 2.5rem);
+    padding-block: calc(clamp(1.4rem, 2.6vw, 2.2rem) + var(--d) * 0.25rem);
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .s-head {
+    transition: transform 0.6s var(--ease);
+  }
+  .stratum:hover .s-head {
+    transform: translateX(10px);
+  }
+  .edge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -12px;
+    width: 100%;
+    height: 24px;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .edge path {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.2;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.8;
+  }
+  .stratum:last-child .edge {
+    display: none;
+  }
+  .s-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+  .code {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    padding: 0.2rem 0.4rem;
+    border: 1px solid currentColor;
+    opacity: 0.75;
+  }
+  .s-name {
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 2rem);
+    line-height: 1.1;
+  }
+  .s-note {
+    margin-top: 0.25rem;
+    font-style: italic;
+    font-size: 0.95rem;
+    opacity: 0.85;
+  }
+  .s-techs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: clamp(0.82rem, 0.78rem + 0.2vw, 0.95rem);
+  }
+  .s-techs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    transition: transform 0.4s var(--ease);
+  }
+  .stratum:hover .s-techs li {
+    transform: translateY(-2px);
+  }
+  .pin {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent);
+  }
+  .stratum:nth-last-child(-n + 2) .pin {
+    background: var(--gold-light);
+  }
+
+  .langs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 1rem 3rem;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-strong);
+  }
+  .langs ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .langs li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .lname {
+    font-size: 1.5rem;
+  }
+  .lvl {
+    color: var(--muted);
+  }
+
+  @media (max-width: 760px) {
+    .cut {
+      grid-template-columns: 1fr;
+    }
+    .axis {
+      display: none;
+    }
+    .stratum {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .stratum:hover .s-head {
+      transform: none;
+    }
+  }
+</style>

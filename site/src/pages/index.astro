@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Featured from '../components/Featured.astro';
+import OtherProjects from '../components/OtherProjects.astro';
+import Itinerary from '../components/Itinerary.astro';
+import Skills from '../components/Skills.astro';
+import Gallery from '../components/Gallery.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<Base>
+  <Header />
+  <main id="contenu">
+    <Hero />
+    <Featured />
+    <OtherProjects />
+    <Itinerary />
+    <Skills />
+    <Gallery />
+    <Contact />
+  </main>
+</Base>
+
+<script>
+  import '../scripts/motion';
+</script>

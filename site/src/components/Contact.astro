@@ -1,0 +1,280 @@
+---
+import { profile } from '../data/content';
+import { contours } from '../lib/geo';
+
+const rows = [
+  { label: 'Email', value: profile.email, href: `mailto:${profile.email}`, ext: false },
+  { label: 'LinkedIn', value: 'in/idy-cissokho', href: profile.linkedin, ext: true },
+  { label: 'GitHub', value: 'idycissokho', href: profile.github, ext: true },
+  { label: 'GitLab', value: 'idycissokh554', href: profile.gitlab, ext: true },
+  { label: 'Téléphone', value: profile.phone, href: profile.phoneHref, ext: false },
+];
+const topo = contours({ cx: 600, cy: 260, count: 10, step: 42, seed: 31, rx: 1.6, ry: 0.75 });
+const year = new Date().getFullYear();
+---
+
+<section class="contact section" id="contact" aria-labelledby="contact-title">
+  <svg class="topo" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    {topo.map((d) => <path d={d} />)}
+  </svg>
+
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="label" data-reveal>Planche VI — Contact</p>
+      <h2 class="sec-title" id="contact-title" data-reveal>Écrivons la <em>suite</em> du trajet.</h2>
+      <p class="sec-intro" data-reveal>Un poste, un stage, une mission backend ou un projet de données ? Je réponds rapidement.</p>
+    </header>
+
+    <div class="big" data-reveal>
+      <a class="mail" href={`mailto:${profile.email}`}>
+        <span class="mail-text">{profile.email}</span>
+        <span class="mail-arrow" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28"><path d="M4 24 24 4M9 4h15v15" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </span>
+      </a>
+      <button type="button" class="copy label" data-copy={profile.email}>
+        <span data-copy-label aria-live="polite">Copier l’adresse</span>
+      </button>
+    </div>
+
+    <ul class="rows">
+      {rows.map((r) => (
+        <li data-reveal>
+          <a href={r.href} {...(r.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+            <span class="label">{r.label}</span>
+            <span class="val">{r.value}</span>
+            <span class="arr" aria-hidden="true">↗</span>
+            {r.ext && <span class="sr-only"> (nouvel onglet)</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<footer class="footer dark">
+  <div class="wrap foot">
+    <div class="sign">
+      <p class="fname">Idy <em>Cissokho</em></p>
+      <p class="label">{profile.title}</p>
+    </div>
+    <div class="fmeta">
+      <p class="label">{profile.coords} — Dakar, Sénégal</p>
+      <a class="btn ghost top" href="#top">
+        Retour en haut
+        <svg class="arrow" width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 13V2M1 5.5 5 1.5l4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="wrap fine">
+    <p>© {year} Idy Cissokho</p>
+    <p>Fonds de carte : limites administratives geoBoundaries (CC BY 4.0).</p>
+  </div>
+</footer>
+
+<style>
+  .contact {
+    overflow: hidden;
+  }
+  .topo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.55;
+  }
+  .topo path {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.35;
+  }
+  .contact .wrap {
+    position: relative;
+  }
+  .big {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .mail {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    max-width: 100%;
+    text-decoration: none;
+    font-size: clamp(1.45rem, 0.6rem + 4.6vw, 4.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .mail-text {
+    position: relative;
+    overflow-wrap: anywhere;
+  }
+  .mail-text::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.08em;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0.18);
+    transform-origin: left;
+    transition: transform 0.8s var(--ease);
+  }
+  .mail:hover .mail-text::after,
+  .mail:focus-visible .mail-text::after {
+    transform: scaleX(1);
+  }
+  .mail-arrow {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: clamp(2.75rem, 5vw, 4.5rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--gold-light);
+    transition: transform 0.6s var(--ease), background 0.4s, color 0.4s;
+  }
+  .mail-arrow svg {
+    width: 45%;
+    height: 45%;
+  }
+  .mail:hover .mail-arrow {
+    transform: rotate(45deg);
+    background: var(--gold);
+    color: var(--ink);
+  }
+  .copy {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .copy:hover {
+    border-color: var(--gold);
+    background: rgba(184, 137, 45, 0.08);
+  }
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  .rows a {
+    position: relative;
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.3rem 0;
+    border-bottom: 1px solid var(--line-strong);
+    text-decoration: none;
+    isolation: isolate;
+  }
+  .rows a::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--paper-2);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--ease);
+  }
+  .rows a:hover::before,
+  .rows a:focus-visible::before {
+    transform: scaleX(1);
+  }
+  .val {
+    font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem);
+    overflow-wrap: anywhere;
+    transition: transform 0.5s var(--ease);
+  }
+  .rows a:hover .val {
+    transform: translateX(8px);
+  }
+  .arr {
+    font-size: 1.25rem;
+    color: var(--gold-text);
+    padding-right: 0.5rem;
+    transition: transform 0.5s var(--ease);
+  }
+  .rows a:hover .arr {
+    transform: translate(3px, -3px);
+  }
+
+  .footer {
+    padding-block: clamp(3.5rem, 7vw, 5.5rem) 2rem;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .fname {
+    font-size: clamp(3rem, 1.5rem + 7vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+  }
+  .fname em {
+    color: var(--gold-light);
+  }
+  .sign .label {
+    margin-top: 1.6rem;
+  }
+  .fmeta {
+    display: grid;
+    justify-items: end;
+    gap: 1rem;
+  }
+  .fine {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-top: 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: #c2b49c;
+  }
+  @media (max-width: 640px) {
+    .rows a {
+      grid-template-columns: 1fr auto;
+      gap: 0.25rem 1rem;
+    }
+    .rows .label {
+      grid-column: 1 / -1;
+    }
+    .fmeta {
+      justify-items: start;
+    }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-copy]');
+  btn?.addEventListener('click', async () => {
+    const label = btn.querySelector('[data-copy-label]')!;
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy!);
+      label.textContent = 'Adresse copiée ✓';
+    } catch {
+      label.textContent = 'Copie impossible';
+    }
+    setTimeout(() => (label.textContent = 'Copier l’adresse'), 2200);
+  });
+</script>

@@ -1,0 +1,420 @@
+---
+import { featured } from '../data/content';
+import { senegalRegions, placePoints, MAP_W, MAP_H } from '../lib/geo';
+import Picture from './Picture.astro';
+
+const regions = senegalRegions(1.4);
+const yw = featured[0];
+const imf = featured[1];
+// Intensité par région pour la carte Yoonu Wër (zones éloignées des soins, d'après le README du projet)
+const heat: Record<string, number> = { Tambacounda: 1, Matam: 0.75, Kédougou: 0.7, Kolda: 0.55, Sédhiou: 0.5, Kaffrine: 0.45 };
+const bakel = placePoints(['Bakel'])[0];
+const hot = placePoints(['Tambacounda', 'Matam', 'Kédougou', 'Kolda', 'Sédhiou', 'Kaffrine']);
+const ring = 'HACKATHON · 20 ANS DE L’ANSD · DAKAR 2026 · ';
+---
+
+<section class="featured dark section" id="projets" aria-labelledby="projets-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="label" data-reveal>Planche II — Projets phares</p>
+      <h2 class="sec-title" id="projets-title" data-reveal>Des cartes qui <em>éclairent</em> des décisions.</h2>
+      <p class="sec-intro" data-reveal>Deux plateformes géographiques construites autour de données publiques sénégalaises, du traitement des données jusqu’à l’API et la carte.</p>
+    </header>
+
+    {featured.map((p, idx) => (
+      <article class={`project ${idx % 2 ? 'flip' : ''}`} id={p.id} aria-labelledby={`${p.id}-title`}>
+        <div class="visual" data-reveal="fade">
+          {p.id === 'yoonu-wer' ? (
+            <div class="yw-map" data-parallax="-0.06">
+              <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} role="img" aria-labelledby="yw-map-desc">
+                <desc id="yw-map-desc">Carte du Sénégal : les régions de l’est (Tambacounda, Matam, Kédougou, Kolda, Sédhiou, Kaffrine) sont mises en évidence, car une grande part des femmes y vit à plus de deux heures d’une structure capable de pratiquer une césarienne.</desc>
+                {regions.map((r) => (
+                  <path d={r.d} class={heat[r.name] ? 'reg is-hot' : 'reg'} style={heat[r.name] ? `--h:${heat[r.name]}` : undefined} />
+                ))}
+                {hot.map((h, i) => (
+                  <circle cx={h.x} cy={h.y} r="5" class="hot" style={`--i:${i};transform-origin:${h.x}px ${h.y}px`} />
+                ))}
+                <g style={`transform-origin:${bakel.x}px ${bakel.y}px`} class="bakel">
+                  <circle cx={bakel.x} cy={bakel.y} r="22" class="bakel-ring" style={`transform-origin:${bakel.x}px ${bakel.y}px`} />
+                  <circle cx={bakel.x} cy={bakel.y} r="7" class="bakel-core" />
+                </g>
+              </svg>
+              <p class="yw-note label" style={`left:${(bakel.x / MAP_W) * 100}%;top:${(bakel.y / MAP_H) * 100}%`}>
+                Bakel · 96 % à plus de 2 h
+              </p>
+              <div class="yw-scale label" aria-hidden="true">
+                <span>Accès aux soins</span>
+                <i></i>
+                <span>Plus de 2 h</span>
+              </div>
+            </div>
+          ) : (
+            <div class="shots">
+              <div class="shot main" data-parallax="-0.05">
+                <span class="chrome" aria-hidden="true"><i></i><i></i><i></i></span>
+                <Picture id="imf-carte-macro" alt="Capture de la carte macro du secteur : carte du Sénégal découpée en 14 régions colorées, classement des régions par nombre de points de service (données fictives de démonstration)." sizes="(max-width: 900px) 92vw, 640px" />
+              </div>
+              <div class="shot second" data-parallax="0.06">
+                <span class="chrome" aria-hidden="true"><i></i><i></i><i></i></span>
+                <Picture id="imf-carte-micro" alt="Capture de la carte micro : points de service des IMF géolocalisés sur un fond de carte détaillé (données fictives)." sizes="(max-width: 900px) 60vw, 380px" />
+              </div>
+            </div>
+          )}
+
+          {p.award && (
+            <div class="seal" aria-hidden="true">
+              <svg viewBox="0 0 200 200" class="seal-ring">
+                <defs><path id="seal-circle" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0" /></defs>
+                <text><textPath href="#seal-circle" textLength="488">{ring}</textPath></text>
+              </svg>
+              <span class="seal-core"><span class="cup">🏆</span><b>3<sup>e</sup></b><small>place</small></span>
+            </div>
+          )}
+        </div>
+
+        <div class="body">
+          <p class="label kick" data-reveal>{p.kicker}</p>
+          <h3 class="ptitle" id={`${p.id}-title`} data-reveal>{p.title}</h3>
+          <p class="sub" data-reveal>{p.subtitle}</p>
+
+          {p.award && (
+            <p class="badge" data-reveal>
+              <span class="badge-cup" aria-hidden="true">🏆</span>
+              <span><strong>{p.award.label}</strong> {p.award.detail}</span>
+            </p>
+          )}
+
+          <p class="summary" data-reveal>{p.summary}</p>
+
+          <div class="result" data-reveal>
+            <p class="label">Résultat</p>
+            <p class="figure">{p.result.figure}</p>
+            <p class="rtext">{p.result.text}</p>
+          </div>
+
+          <ul class="points" data-reveal>
+            {p.points.map((pt) => <li>{pt}</li>)}
+          </ul>
+
+          <div class="stack" data-reveal>
+            <p class="label">Stack</p>
+            <ul>{p.stack.map((s) => <li class="chip">{s}</li>)}</ul>
+          </div>
+
+          {p.team && <p class="team" data-reveal>{p.team}</p>}
+
+          <div class="links" data-reveal>
+            {p.links.map((l) => (
+              <a class="btn ghost" href={l.href} target="_blank" rel="noopener noreferrer">
+                {l.label} <span class="sr-only">de {p.title} (nouvel onglet)</span>
+                <svg class="arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+              </a>
+            ))}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .featured {
+    overflow: hidden;
+  }
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+    padding-block: clamp(3rem, 7vw, 6rem);
+    border-top: 1px solid var(--line);
+  }
+  .project.flip .visual {
+    order: 2;
+  }
+  .visual {
+    position: sticky;
+    top: 7rem;
+  }
+
+  /* Carte Yoonu Wër */
+  .yw-map {
+    position: relative;
+    padding: clamp(1rem, 3vw, 2.5rem);
+    background: radial-gradient(ellipse at 70% 55%, rgba(217, 178, 92, 0.1), transparent 65%);
+    border: 1px solid var(--line);
+  }
+  .yw-map svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .reg {
+    fill: rgba(245, 240, 228, 0.06);
+    stroke: rgba(245, 240, 228, 0.35);
+    stroke-width: 0.8;
+    vector-effect: non-scaling-stroke;
+  }
+  .reg.is-hot {
+    fill: rgb(217 178 92 / calc(var(--h) * 0.55 + 0.08));
+  }
+  .hot {
+    fill: var(--paper);
+  }
+  .bakel-core {
+    fill: var(--gold-light);
+    stroke: var(--ink);
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
+  }
+  .bakel-ring {
+    fill: none;
+    stroke: var(--gold-light);
+    stroke-width: 1.2;
+    vector-effect: non-scaling-stroke;
+    animation: ring 2.6s var(--ease) infinite;
+  }
+  @keyframes ring {
+    from { transform: scale(0.4); opacity: 1; }
+    to { transform: scale(1.8); opacity: 0; }
+  }
+  .yw-note {
+    position: absolute;
+    transform: translate(-100%, -170%);
+    margin: 0;
+    padding: 0.3rem 0.55rem;
+    background: var(--gold-light);
+    color: var(--ink);
+    font-size: 0.62rem;
+    white-space: nowrap;
+  }
+  .yw-scale {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    font-size: 0.6rem;
+    color: var(--muted);
+  }
+  .yw-scale i {
+    flex: 0 1 140px;
+    height: 6px;
+    background: linear-gradient(90deg, rgba(217, 178, 92, 0.08), rgba(217, 178, 92, 0.65));
+  }
+
+  /* Captures IMF */
+  .shots {
+    position: relative;
+    padding-bottom: 18%;
+  }
+  .shot {
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+    border-radius: 6px;
+  }
+  .shot.second {
+    position: absolute;
+    right: -4%;
+    bottom: 0;
+    width: 58%;
+  }
+  .chrome {
+    display: flex;
+    gap: 5px;
+    padding: 8px 10px;
+    background: #ece6d8;
+  }
+  .chrome i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #c9bda4;
+  }
+  .shot :global(img) {
+    width: 100%;
+  }
+
+  /* Sceau de la 3ᵉ place */
+  .seal {
+    position: absolute;
+    top: -2.5rem;
+    right: -1rem;
+    width: clamp(120px, 13vw, 168px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
+  }
+  .seal::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f1d48f, #c9973a 55%, #8f6420);
+  }
+  .seal-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: spin 22s linear infinite;
+  }
+  .seal-ring text {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 1px;
+    fill: var(--ink);
+  }
+  .seal-core {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .seal-core .cup {
+    font-size: 1.3rem;
+    margin-bottom: 0.15rem;
+  }
+  .seal-core b {
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  .seal-core sup {
+    font-size: 0.45em;
+  }
+  .seal-core small {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Texte */
+  .kick {
+    margin-bottom: 1rem;
+  }
+  .ptitle {
+    font-size: clamp(3rem, 2rem + 4.5vw, 5.75rem);
+  }
+  .sub {
+    margin-top: 0.6rem;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 1.15rem;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+    padding: 0.55rem 1.1rem 0.55rem 0.55rem;
+    background: var(--gold-light);
+    color: var(--ink);
+    border-radius: 99px;
+    font-size: 0.98rem;
+    box-shadow: 0 0 0 6px rgba(217, 178, 92, 0.14);
+  }
+  .badge strong {
+    font-weight: 650;
+  }
+  .badge-cup {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .summary {
+    margin-top: 1.6rem;
+    color: var(--muted);
+  }
+  .result {
+    margin-top: 2rem;
+    padding: 1.5rem 0 1.5rem 1.4rem;
+    border-left: 2px solid var(--gold-light);
+  }
+  .figure {
+    margin-top: 0.5rem;
+    font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.6rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--gold-light);
+    font-variant-numeric: lining-nums;
+  }
+  .rtext {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+  }
+  .points {
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.65rem;
+    font-size: 0.98rem;
+  }
+  .points li {
+    display: grid;
+    grid-template-columns: 1.4rem 1fr;
+    color: var(--muted);
+  }
+  .points li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin-top: 0.65em;
+    border-radius: 50%;
+    background: var(--gold-light);
+  }
+  .stack {
+    margin-top: 2rem;
+  }
+  .stack ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .team {
+    margin-top: 1.5rem;
+    font-size: 0.92rem;
+    font-style: italic;
+    color: var(--muted);
+  }
+  .links {
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 900px) {
+    .project {
+      grid-template-columns: 1fr;
+    }
+    .project.flip .visual {
+      order: 0;
+    }
+    .visual {
+      position: relative;
+      top: 0;
+    }
+    .seal {
+      top: -1.5rem;
+      right: -0.5rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .seal-ring,
+    .bakel-ring {
+      animation: none;
+    }
+  }
+</style>
