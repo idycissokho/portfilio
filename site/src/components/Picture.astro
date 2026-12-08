@@ -1,0 +1,44 @@
+---
+// Image responsive AVIF + WebP générée par scripts/optimize-images.mjs
+import manifest from '../data/images.json';
+
+interface Props {
+  id: keyof typeof manifest;
+  alt: string;
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+  imgClass?: string;
+}
+
+const { id, alt, sizes = '100vw', eager = false, class: cls, imgClass } = Astro.props;
+const m = (manifest as Record<string, { width: number; height: number; sizes: number[]; lqip: string }>)[id];
+if (!m) throw new Error(`Image inconnue : ${id} (lancer npm run images)`);
+
+const srcset = (ext: string) => m.sizes.map((w) => `/images/${id}-${w}.${ext} ${w}w`).join(', ');
+const largest = m.sizes[m.sizes.length - 1];
+const height = Math.round((m.height / m.width) * largest);
+---
+
+<picture class={cls} style={`background-image:url(${m.lqip})`}>
+  <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+  <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
+  <img
+    src={`/images/${id}-${m.sizes[0]}.webp`}
+    alt={alt}
+    width={largest}
+    height={height}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding={eager ? 'sync' : 'async'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    class={imgClass}
+  />
+</picture>
+
+<style>
+  picture {
+    display: block;
+    background-size: cover;
+    background-position: center;
+  }
+</style>

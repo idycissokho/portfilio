@@ -1,0 +1,124 @@
+{
+  "portrait": {
+    "width": 1024,
+    "height": 1024,
+    "sizes": [
+      480,
+      800
+    ],
+    "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABQAgCdASoQABAAA4BaJbACdAYvDzj3QLURGnAA/u1gtXLf1TIJcCaKoauy+3J4mmiWepwA1ZDoXeC83m4ntj6tryia1QVlUk1M+f2ZcOYWN1yxUs/+sJywo9xamA+Gpm943St12EQy59Z0EjMAAA=="
+  },
+  "ansd-podium": {
+    "width": 1086,
+    "height": 724,
+    "sizes": [
+      800,
+      1086
+    ],
+    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwAgCdASoQAAsAA4BaJYgCdAYvhyjmkk8bGK1wAP7eA915Py4p7oMLTVahAcuLNNVo+Jm417UXmzP/FFpffcUOOyoDOVwtBAzRo9ixf9HDUMvsM88u63pivN+DPPrV9gzzAmCUfdc11bAJqHfPHj45d7ooiTbJCcC0iQAA"
+  },
+  "ansd-pitch": {
+    "width": 360,
+    "height": 540,
+    "sizes": [
+      360
+    ],
+    "lqip": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAAAwBQCdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdMoR3IsBbGY5YB0KwWoAcFLRGJ66vcAD+tZfOboKA8qZe+2ogj9a5KnPMaEoANWRDxE1AsLUShMiULdVrSBzNvLSJkwsYjDirKF/Q3Zkf0B5kuC8HaI3FNBUeRYZj5PlqJNAuH+DoUk3knIi/Ikhlo/D/crfWqrXj+GdHtOteAK6McjFpVA9VlL+32JAJGyRR6rP+fW4QZ3Xs693Kogx/v/+LoWQ8GOB5ow4la5JIbzsclhwAAAA="
+  },
+  "ansd-salle": {
+    "width": 540,
+    "height": 360,
+    "sizes": [
+      540
+    ],
+    "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQAgCdASoQAAsAA4BaJbACdAD6l3wlwbiAAP6f4CP9tlcDfjiqNCHKWGW3atPIrZgLz/EsN1VTcEeEKs8NdxkwVxquAYjSt5KOlhcJZmKRXfxKWO3516/Xl3VqEbvGnklzNiAA"
+  },
+  "ansd-trophee": {
+    "width": 665,
+    "height": 1182,
+    "sizes": [
+      665
+    ],
+    "lqip": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAACwBACdASoQABwAPu1iqU2ppaOiMAgBMB2JZgC7AywTmoqq1w53FdNDur45jAYAAPzvmqPqY6ISH1oytfJfZOtGZI1oE/0FQRPaVWZWvpdk0iU9y21AJNWYHX6KjHOUOAPh+7l9jpgjY6AWYCIcReU9zxZ0zJYWCwujQLFGHLP+Cub+y4KXIhfL+R/Zi0B+Iuf2oh5QUe5/TU1OpW+zmWvWWdEJWFv+yaIYvMawogSA+/Z+XLXiWAAA"
+  },
+  "ansd-portrait": {
+    "width": 360,
+    "height": 480,
+    "sizes": [
+      360
+    ],
+    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAACwBACdASoQABUAPu1iqU2ppaOiMAgBMB2JbACdMoO4AAnDLL/Z6NYYxd7fUNWAAP7TlZms2X2ihPU5vX1Z3mODQaGdtobEJSdM4GY/ey4VE7+3WJnw7TKCDLdh6QI3pDf64d+vx6u4goKNP9Fx7995PCxrsI7Sc6NRINt/HyMLI16dnxJGomiwYWA/CiGAAAA="
+  },
+  "forum-donnees": {
+    "width": 2048,
+    "height": 1365,
+    "sizes": [
+      800,
+      1600
+    ],
+    "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADQAQCdASoQAAsAA4BaJZAC7ADdGa7ZpAD8PHMYCdpJd7Tj0uch2XHpjjf8xbPZz7UIXxLneIS88fMvVWU9vPpnyL9jx9j74I7jG65GjgegBOf5s9741e9JJ4GLYplgpBXIAA=="
+  },
+  "docsen-banniere": {
+    "width": 2046,
+    "height": 1536,
+    "sizes": [
+      800,
+      1600
+    ],
+    "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAwAA4BaJQBOgCKl6JrjsCAA/vBsOy4Y06Hn3YKmKse7Byngm70bO19A6ZkTQTHGPERKAY5K/JK3uQtjXuYBlQv5jCQjoBjf4AAA"
+  },
+  "docsen-pitch": {
+    "width": 1152,
+    "height": 1536,
+    "sizes": [
+      800,
+      1152
+    ],
+    "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABwBACdASoQABUAPu1iqU2ppaOiMAgBMB2JbAC7L11KAAJNGLYiA7qFsKrEMAD8+fSpZAqR3Czkm4HpBgwJVXR9L980EK+QybN9qE7oiSxsjhFkRWFwwL4xbgWuViwwifOn95GpQnqWV/jYl5awOv50/X5IqJpqDpNUhM8GXm7B+BgkX19R0RSo4AA="
+  },
+  "docsen-public": {
+    "width": 828,
+    "height": 1108,
+    "sizes": [
+      800,
+      828
+    ],
+    "lqip": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABwBACdASoQABUAPu1iqU2ppaOiMAgBMB2JYgC7MoMxnYVgUnLdLFuZ9OkvUAD+xBEKIKWPARMvYdjYewx/aJXCbK2z8MJ4hqhHVG2u/6kp7ghsxpjhDbs6KjzpyQIFVk7sDl6vtkj5HqAmbHwe/nnu2tcCOT4XWRNjEiQBw+pqwjJq9KWoQQX6rnZpzWhDhRGawP54YHk+FmAb4G23dLgA"
+  },
+  "docsen-attestation": {
+    "width": 2046,
+    "height": 1536,
+    "sizes": [
+      800,
+      1600
+    ],
+    "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQAgCdASoQAAwAA4BaJQBOj+AQXBQgGMsE3AAA/pk3ixr/gnGy/OKmhwu8qzKdm/LOLewaek4pc9q3p6LtlPJmOTOIR/UwxlF3ZFpBS94iEaIwGIdJ3vG1NWFj/rb+eku4T7vI9nUkTOSLsC1pATPw+7gtAAAA"
+  },
+  "imf-carte-macro": {
+    "width": 1440,
+    "height": 1428,
+    "sizes": [
+      800,
+      1440
+    ],
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAQCdASoQABAAA4BaJZwAAh+SlYyAAP7StRuC5CJiche5vpr/gZhD83YBIWXS272xDsRPHYSeYFrGgr445oCVo5baidbpMKXe2l6MyrM5rXibbeFMAA=="
+  },
+  "imf-carte-micro": {
+    "width": 1440,
+    "height": 1000,
+    "sizes": [
+      800,
+      1440
+    ],
+    "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoQAAsAA4BaJZQAAxeI4Ju2AAD+rfm6+UptlDsKKGWTw8mJuLq9dxTxP+t0uFNg8vFHloHh56IlCbCPKgfxAAAA"
+  },
+  "imf-tableau": {
+    "width": 1440,
+    "height": 1306,
+    "sizes": [
+      800,
+      1440
+    ],
+    "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABwAgCdASoQAA8AA4BaJYgC7H8AgtS/3hCvnXHAAP7StSNazpxBti7ZjgkAddURvJkvftXDUVa5hSUo7tT1tAsY+bIdC/xTxp1L6926bpK/X9WLbBKPZF67gOwZloXBXPqqXLuDo+e+qq4kqVvrAAAA"
+  }
+}

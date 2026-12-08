@@ -22,3 +22,6 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Photos originales (non versionnées, seules les versions optimisées seront ajoutées)
+/photos-portfolio
