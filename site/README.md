@@ -24,3 +24,12 @@ npm run images     # régénère les images depuis ../photos-portfolio (originau
 ## Déploiement Vercel
 
 Importer le dépôt, puis régler **Root Directory = `site`**. Astro est détecté automatiquement.
+
+## Mise en production (Hostinger)
+
+```bash
+npm run deploy
+```
+
+Compile le site et pousse le résultat sur la branche `production`, que Hostinger déploie
+dans `public_html` (hPanel → Avancé → Git, déploiement automatique activé).
